@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ใบแจ้งค่าไฟฟ้า</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- CSS ส่วนที่ 1 --- */
+        :root {
+            --pea-purple: #743089;
+            --ink-black: #333333;
+            --ink-gray: #555555;
+            --alert-red: #f12c2c;
+        }
+
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: #ffffff;
+            margin: 0;
+            padding: 20px;
+            color: var(--ink-black);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .main-wrapper {
+            display: flex;
+            justify-content: flex-start; 
+            align-items: flex-start;
+            max-width: 1050px; 
+            margin: 0;
+            gap: 30px;
+        }
+
+        .left-panel-top {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            flex: 0 1 auto; 
+        }
+
+        .logo-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            width: 150px; 
+            flex-shrink: 0;
+        }
+
+        .logo-img {
+            width: 70px;
+            margin-bottom: 4px;
+        }
+
+        .pea-name-th { 
+            color: var(--pea-purple); 
+            font-size: 16px; 
+            font-weight: 700; 
+            line-height: 1;
+            white-space: nowrap; 
+            letter-spacing: -0.2px;
+        }
+        
+        .pea-name-en { 
+            color: var(--pea-purple); 
+            font-size: 7.5px; 
+            font-weight: 700;
+            letter-spacing: 0.1px;
+            margin-top: 2px;
+        }
+
+        .content-section {
+            flex-grow: 1;
+            padding-top: 2px;
+        }
+
+        .invoice-title { 
+            font-size: 24px; 
+            font-weight: 600; 
+            margin: 0 0 2px 0; 
+            letter-spacing: -0.5px;
+        }
+
+        .smart-line { 
+            font-size: 13px; 
+            margin-bottom: 4px; 
+            font-weight: 600; 
+        }
+
+        .branch-line { 
+            font-size: 13px; 
+            margin-bottom: 10px;
+            font-weight: 450;
+        }
+        
+        .info-row { 
+            margin-bottom: 6px; 
+            line-height: 1.2;
+            display: flex;
+            flex-wrap: nowrap;
+            align-items: baseline;
+            white-space: nowrap;
+        }
+
+        .label-container {
+            display: flex;
+            flex-direction: column;
+            margin-right: 8px;
+            min-width: 80px;
+        }
+
+        .label-th-left { font-size: 13px; font-weight: 450; }
+        .value-th-left { font-size: 13px; font-weight: 450; }
+        .label-en-left { font-size: 9px; color: var(--ink-gray); font-weight: 600; line-height: 1; }
+        .text-red-left { color: var(--alert-red); font-weight: 500; font-size: 12px; }
+
+        .right-panel-top {
+            flex: 0 1 auto;
+            min-width: 400px;
+        }
+
+        .header-meta {
+            text-align: right;
+            margin-bottom: 6px;
+            font-size: 9px; 
+            color: var(--ink-gray); 
+            font-weight: 600; 
+        }
+
+        .row-top {
+            display: flex;
+            margin-bottom: 1.5px;
+            height: 34px; 
+        }
+
+        .label-side {
+            flex: 1.3;
+            text-align: right;
+            padding-right: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            line-height: 1;
+        }
+
+        .label-th-right { font-size: 13px; font-weight: 450; }
+        .label-en-right { display: block; font-size: 9px; color: var(--ink-gray); font-weight: 600; margin-top: 1px; }
+
+        .value-side {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13.5px;
+            font-weight: 500;
+        }
+
+        .bg-purple { background-color: #f1e7ed; }
+        .bg-yellow { background-color: #f7e3bc; }
+        .thai-val { font-family: 'Sarabun', sans-serif; font-size: 13px; }
+
+        /* --- CSS ส่วนที่ 2 --- */
+        * { box-sizing: border-box; }
+        .bill-page { width: 1050px; margin: 20px 0 0 0; position: relative; }
+
+        .header-grid { display: flex; gap: 1.5px; margin-bottom: 20px; justify-content: flex-start; }
+        .h-box { display: flex; flex-direction: column; align-items: center; }
+        .h-label {
+            background-color: #d9c5d9; 
+            border-radius: 10px 10px 0 0;
+            padding: 4px 8px; 
+            height: 38px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            line-height: 1.1;
+            width: 100%; 
+        }
+        .th-main { font-size: 11px; font-weight: 700; display: block; white-space: nowrap; }
+        .en-sub { font-size: 9px; color: var(--ink-gray); font-weight: 600; line-height: 1; }
+        .h-val { padding: 6px 5px; font-size: 13px; font-weight: 500; text-align: center; }
+
+        .main-container { display: flex; justify-content: flex-start; gap: 20px; align-items: flex-start; }
+
+        .left-panel-bottom { width: 340px; }
+        .usage-title { font-size: 9px; text-align: center; margin-bottom: 4px; margin-left: 110px; font-weight: 700; color: #333; }
+        .usage-section { display: flex; align-items: flex-end; margin-bottom: 15px; margin-left: 15px; }
+        .energy-label { color: #ad4dca; font-weight: 700; font-size: 8px; text-align: right; line-height: 1.2; margin-right: 10px; margin-bottom: 6px; }
+        .usage-table-mini { display: flex; gap: 1.5px; }
+        .u-col { text-align: center; }
+        .u-head { background-color: #d9c5d9; border-radius: 10px 10px 0 0; padding: 4px 10px; height: 38px; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; }
+        .u-val { font-size: 12px; padding: 6px 0; font-weight: 400; }
+
+        .calc-wrapper { width: 330px; margin-left: auto; margin-top: 10px; }
+        .calc-header-box { background-color: #cdc1d6; border-radius: 10px 10px 0 0; padding: 4px 8px; text-align: center; width: 120px; margin-left: auto; }
+        .calc-header-th { font-size: 12px; font-weight: 600; color: #333; display: block; }
+        .calc-header-en { font-size: 9px; color: #444; display: block; }
+        
+        .calc-table { width: 100%; border-collapse: collapse; }
+        .label-col { text-align: right; padding-right: 15px; font-size: 11px; color: #ad4dca; font-weight: 600; }
+        .value-col { text-align: right; padding: 2px 6px; font-size: 12px; width: 120px; background-color: #ffffff; color: #333; }
+        .black-text { color: #333 !important; font-weight: 600; }
+        
+        .line-purple { border-top: 3px solid #9f48b9; width: 120px; margin-left: auto; }
+        .line-dark { border-top: 5px solid #513761; width: 120px; margin-left: auto; }
+        
+        .grand-total-label { color: #d14d54; font-weight: 700; font-size: 13px; }
+        .grand-total-value { background-color: #f3e2b9 !important; font-weight: 700; font-size: 14px; border-bottom: 3px double #743089; }
+
+        .center-panel { width: 450px; }
+        .tariff-table { width: 100%; border-collapse: separate; border-spacing: 1px 0; }
+        .tariff-table th { background-color: #d9c5d9; border-radius: 10px 10px 0 0; padding: 2px 4px; height: 40px; vertical-align: middle; line-height: 1.0; }
+        .tariff-table td { font-size: 11px; padding: 2px 8px; vertical-align: middle; color: #333; line-height: 1.4; }
+        .header-title { font-size: 12px; font-weight: 700; display: block; }
+        .header-en { font-size: 8px; font-weight: 400; display: block; }
+        .total-base-bg td { background-color: #cdc1d6; font-weight: 700; padding: 3px 6px; }
+        .bonus-text { font-size: 12px; margin-top: 4px; padding-left: 5px; color: #333; font-weight: 600; }
+
+        .history-panel { width: 230px; }
+        .history-table { width: 100%; border-collapse: separate; border-spacing: 0; line-height: 1.1; }
+        .hist-header-main { background-color: #f1e6d0; border-radius: 12px 12px 0 0; text-align: center; padding: 8px 0; }
+        .hist-title-th { font-size: 14px; font-weight: 700; display: block; }
+        .hist-title-en { font-size: 9px; display: block; margin-top: 2px; }
+        .hist-header-sub th { background-color: #f1e6d0; padding: 5px 0; border-top: 1.2px solid #fff; vertical-align: middle; }
+        .hist-sub-th { font-size: 11px; font-weight: 700; display: block; }
+        .hist-sub-en { font-size: 8px; font-weight: 400; display: block; }
+        .v-white { border-right: 1.2px solid #fff; }
+        .hist-data-row td { background-color: #fcf6e9; padding: 4px 5px; font-size: 13px; }
+        .hist-date-col { text-align: center; width: 48%; }
+        .hist-unit-col { text-align: right; width: 52%; padding-right: 12px !important; }
+
+        .warning-box {
+            border: 1px solid #e24a4a; border-radius: 6px; padding: 4px 10px; text-align: center;
+            color: #e24a4a; width: fit-content; margin: 60px auto 15px 110px; letter-spacing: 0.1px;
+        }
+        .warning-box p { margin: 1px 0; font-size: 11px; font-weight: 500; }
+
+        .promo-container {
+            border: 2px solid #7d3c98; border-radius: 15px; width: 380px; overflow: hidden;
+            background-color: #fff9ed; text-align: center; margin-top: 30px; margin-left: 60px;
+        }
+        .promo-header { background-color: #fbe6bc; padding: 4px 0; font-size: 12px; font-weight: 600; color: #4a4a4a; }
+        .promo-body { padding: 8px 10px; color: #333; line-height: 1.3; font-size: 10.5px; }
+        .promo-body p { margin: 2px 0; }
+        .highlight { font-weight: 600; }
+    </style>
+</head>
+<body>
+
+    <div class="main-wrapper">
+        <div class="left-panel-top">
+            <div class="logo-section">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Logo_of_the_Provincial_Electricity_Authority_of_Thailand.svg/250px-Logo_of_the_Provincial_Electricity_Authority_of_Thailand.svg.png" class="logo-img">
+                <div class="pea-name-th">การไฟฟ้าส่วนภูมิภาค</div>
+                <div class="pea-name-en">PROVINCIAL ELECTRICITY AUTHORITY</div>
+            </div>
+            <div class="content-section">
+                <h1 class="invoice-title">ใบแจ้งค่าไฟฟ้า</h1>
+                <div class="smart-line">Smart Invoice <span class="text-red-left">(ไม่ใช่ใบเสร็จรับเงิน/ใบกำกับภาษี)</span></div>
+                <div class="branch-line">การไฟฟ้าส่วนภูมิภาคอำเภอหาดใหญ่ โทร. 0-7480-6113</div>
+                <div class="info-row">
+                    <div class="label-container"><span class="label-th-left">ชื่อผู้ใช้ไฟฟ้า</span><span class="label-en-left">Name</span></div>
+                    <span class="value-th-left">นายกัมพล ชาญเชิงพาณิช</span>
+                </div>
+                <div class="info-row">
+                    <div class="label-container"><span class="label-th-left">สถานที่ใช้ไฟฟ้า</span><span class="label-en-left">Address</span></div>
+                    <span class="value-th-left">17 ถ.หมู่บ้านปาล์มสปริงส์ ต.คอหงส์ อ.หาดใหญ่ จ.สงขลา 90110</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="right-panel-top">
+            <div class="header-meta">#219010513810 *Document Date : 19/05/2568 *Printed : 19-05-2568 20:11:01</div>
+            <div class="row-top">
+                <div class="label-side"><div class="label-th-right">หมายเลขผู้ใช้ไฟฟ้า</div><div class="label-en-right">CA/Ref.No.1</div></div>
+                <div class="value-side bg-purple">020007328623</div>
+            </div>
+            <div class="row-top">
+                <div class="label-side"><div class="label-th-right">เลขที่ใบแจ้งค่าไฟฟ้า</div><div class="label-en-right">Invoice no.</div></div>
+                <div class="value-side bg-purple">219010513810</div>
+            </div>
+            <div class="row-top">
+                <div class="label-side"><div class="label-th-right">จำนวนเงิน (บาท)</div><div class="label-en-right">Total (Baht)</div></div>
+                <div class="value-side bg-yellow">1,401.00</div>
+            </div>
+            <div class="row-top">
+                <div class="label-side"><div class="label-th-right">เลขที่บัญชีธนาคาร/บัตรเครดิต</div><div class="label-en-right">Bank Account / Credit Card No.</div></div>
+                <div class="value-side bg-yellow">903-403375207016XXXX</div>
+            </div>
+            <div class="row-top">
+                <div class="label-side">
+                    <div class="label-th-right"><span class="text-red-left">โปรดนำเงินเข้าบัญชีก่อนวันที่</span></div>
+                    <div class="label-en-right">
+    <span class="text-red-left" style="font-size: 9px;">Please Provide Sufficient Amount Before That Day</span>
+</div>
+                </div>
+                <div class="value-side bg-yellow thai-val">06 มิถุนายน 2568</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="bill-page">
+        <div class="header-grid">
+            <div class="h-box"><div class="h-label"><span class="th-main">รหัสการไฟฟ้า</span><span class="en-sub">PEA Code</span></div><div class="h-val">L07101</div></div>
+            <div class="h-box"><div class="h-label"><span class="th-main">สายจดหน่วย</span><span class="en-sub">MRU</span></div><div class="h-val">LHAY0268</div></div>
+            <div class="h-box"><div class="h-label"><span class="th-main">รหัสเครื่องวัด</span><span class="en-sub">PEA No.</span></div><div class="h-val">20887203</div></div>
+            <div class="h-box"><div class="h-label"><span class="th-main">ประเภท</span><span class="en-sub">Type</span></div><div class="h-val">1125</div></div>
+            <div class="h-box"><div class="h-label"><span class="th-main">วันที่อ่านหน่วย</span><span class="en-sub">Meter Reading Date</span></div><div class="h-val">18/05/2568</div></div>
+            <div class="h-box"><div class="h-label"><span class="th-main">ประจำเดือน</span><span class="en-sub">Bill Period</span></div><div class="h-val">05/2568</div></div>
+            <div class="h-box"><div class="h-label"><span class="th-main">แรงดัน</span><span class="en-sub">Voltage Level</span></div><div class="h-val">&lt;22 KV</div></div>
+            <div class="h-box"><div class="h-label"><span class="th-main">ตัวคูณ</span><span class="en-sub">Multi</span></div><div class="h-val">-</div></div>
+        </div>
+
+        <div class="main-container">
+            <div class="left-panel-bottom">
+                <div class="usage-title">รายละเอียดการใช้ไฟฟ้า (Usage)</div>
+                <div class="usage-section">
+                    <div class="energy-label">พลังงานไฟฟ้า<br><br>(หน่วย)</div>
+                    <div class="usage-table-mini">
+                        <div class="u-col">
+                            <div class="u-head"><span class="th-main">เลขอ่านครั้งหลัง</span><span class="en-sub">Recent Reading</span></div>
+                            <div class="u-val">60944.000</div>
+                        </div>
+                        <div class="u-col">
+                            <div class="u-head"><span class="th-main">เลขอ่านครั้งก่อน</span><span class="en-sub">Previous Reading</span></div>
+                            <div class="u-val">60616.000</div>
+                        </div>
+                        <div class="u-col">
+                            <div class="u-head"><span class="th-main">จำนวนที่ใช้</span><span class="en-sub">Consumption Unit</span></div>
+                            <div class="u-val">328.00</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="calc-wrapper">
+                    <div class="calc-header-box">
+                        <span class="calc-header-th">จำนวนเงิน (บาท)</span>
+                        <span class="calc-header-en">Amount (Baht)</span>
+                    </div>
+                    <table class="calc-table">
+                        <tr class="item-row">
+                            <td class="label-col">เงินค่าไฟฟ้าฐาน (Based Amount)</td>
+                            <td class="value-col">1,263.36</td>
+                        </tr>
+                        <tr class="item-row">
+                            <td class="label-col">ค่า Ft <span class="black-text">พ.ค.68-ส.ค.68=0.1972</span> บาท/หน่วย</td>
+                            <td class="value-col">64.68</td>
+                        </tr>
+                        <tr class="item-row">
+                            <td class="label-col">*ส่วนลด (Discount)</td>
+                            <td class="value-col"></td>
+                        </tr>
+                        <tr><td colspan="2"><div class="line-purple"></div></td></tr>
+                        <tr class="item-row">
+                            <td class="label-col">รวมเงินค่าไฟฟ้า (Sub Total)</td>
+                            <td class="value-col">1,328.04</td>
+                        </tr>
+                        <tr class="item-row">
+                            <td class="label-col">ภาษีมูลค่าเพิ่ม <span class="black-text">7.00 </span> % (VAT)</td>
+                            <td class="value-col">92.96</td>
+                        </tr>
+                        <tr><td colspan="2"><div class="line-purple"></div></td></tr>
+                        <tr class="item-row">
+                            <td class="label-col" style=" font-weight:700;">รวมเงินค่าไฟฟ้าเดือนปัจจุบัน (Total)</td>
+                            <td class="value-col">1,421.00</td>
+                        </tr>
+                        <tr><td colspan="2"><div class="line-dark"></div></td></tr>
+                        <tr class="item-row">
+                            <td class="label-col">ชำระด้วยคะแนนสะสม</td>
+                            <td class="value-col">-20.00</td>
+                        </tr>
+                        <tr style="height:5px;"><td colspan="2"></td></tr>
+                        <tr class="item-row">
+                            <td class="label-col grand-total-label">รวมเงินทั้งสิ้น (Grand Total)</td>
+                            <td class="value-col grand-total-value">1,401.00</td> 
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <div class="center-panel">
+                <table class="tariff-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 54%;"><span class="header-title">รายละเอียดค่าไฟฟ้าฐาน</span><span class="header-en">Tariff</span></th>
+                            <th style="width: 23%;"><span class="header-title">ราคา/หน่วย<br>(บาท)</span><span class="header-en">Baht/Unit</span></th>
+                            <th style="width: 23%;"><span class="header-title">จำนวนเงิน<br>(บาท)</span><span class="header-en">Amount (Baht)</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>(หน่วยที่ 1-150) 150 หน่วย</td><td align="right" style="padding-right:10px;">3.2484</td><td align="right">487.26</td></tr>
+                        <tr><td>(หน่วยที่ 151-400) 178 หน่วย</td><td align="right" style="padding-right:10px;">4.2218</td><td align="right">751.48</td></tr>
+                        <tr><td>ค่าบริการรายเดือน (Service Charge)</td><td></td><td align="right">24.62</td></tr>
+                        <tr class="total-base-bg"><td colspan="2">รวมเงินค่าไฟฟ้าฐาน (Total Based Amount)</td><td align="right">1,263.36</td></tr>
+                    </tbody>
+                </table>
+                <div class="bonus-text">ชำระด้วยคะแนนสะสม 20.00บาท</div>
+                <div class="warning-box">
+                    <p>*** กรณีมีค่าไฟฟ้าค้างชำระเดือนก่อน โปรดชำระทันที</p>
+                    <p>เนื่องจากถึงกำหนดงดจ่ายไฟ ขออภัยหากชำระเงินแล้ว</p>
+                </div>
+                <div class="promo-container">
+                    <div class="promo-header">ข้อความประชาสัมพันธ์</div>
+                    <div class="promo-body">
+                        <p>รับคะแนนพิเศษ สูงสุด 200 คะแนน กับ <span class="highlight">Watt-D Point</span> ได้แล้ววันนี้</p>
+                        <p>เพียงสมัคร <span class="highlight">Watt-D Point บน PEA Smart Plus</span> ก่อนชำระค่าไฟฟ้า</p>
+                        <p>ชำระค่าไฟ พ.ค.-มิ.ย. ภายในกำหนดผ่านทางออนไลน์ รับเพิ่ม 50 คะแนน</p>
+                        <p>รีบมาสมัคร สะสม และใช้คะแนนแลกเงินคืนค่าไฟฟ้ากัน</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="history-panel">
+                <table class="history-table">
+                    <thead>
+                        <tr><th colspan="2" class="hist-header-main"><span class="hist-title-th">ประวัติการใช้ไฟฟ้า</span><span class="hist-title-en">Usage History</span></th></tr>
+                        <tr class="hist-header-sub">
+                            <th class="v-white"><span class="hist-sub-th">วันที่อ่านหน่วย</span><span class="hist-sub-en">Meter Reading Date</span></th>
+                            <th><span class="hist-sub-th">จำนวนหน่วยที่ใช้</span><span class="hist-sub-en">Consuption Unit</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="hist-data-row"><td class="hist-date-col v-white">17/04/68</td><td class="hist-unit-col">316.00</td></tr>
+                        <tr class="hist-data-row"><td class="hist-date-col v-white">18/03/68</td><td class="hist-unit-col">296.00</td></tr>
+                        <tr class="hist-data-row"><td class="hist-date-col v-white">15/02/68</td><td class="hist-unit-col">227.00</td></tr>
+                        <tr class="hist-data-row"><td class="hist-date-col v-white">18/01/68</td><td class="hist-unit-col">267.00</td></tr>
+                        <tr class="hist-data-row"><td class="hist-date-col v-white">18/12/67</td><td class="hist-unit-col">217.00</td></tr>
+                        <tr class="hist-data-row"><td class="hist-date-col v-white">17/11/67</td><td class="hist-unit-col">262.00</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
